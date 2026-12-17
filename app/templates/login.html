@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="brand mb-20">
+  <div class="mark" aria-hidden="true">TW</div>
+  <div><b>Trader's Workbook</b><span>Team portal</span></div>
+</div>
+<h1>Sign in</h1>
+<p class="sub">Enter your portal credentials to continue.</p>
+{% if error %}
+<div class="notice error" role="alert">{{ error }}</div>
+{% endif %}
+{% if not has_users %}
+<div class="notice error" role="alert">
+  No portal accounts exist yet. Run <code>python scripts/init_db.py --create-admin</code> or set <code>TW_ADMIN_USERNAME</code> and <code>TW_ADMIN_PASSWORD</code> before starting.
+</div>
+{% endif %}
+<form class="stack" method="post" action="{{ url_for('auth.login', next=next_url) }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <label>Username
+    <input type="text" name="username" value="{{ username }}" autocomplete="username" required autofocus>
+  </label>
+  <label>Password
+    <input type="password" name="password" autocomplete="current-password" required>
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit">Sign in</button>
+  </div>
+</form>
+{% endblock %}

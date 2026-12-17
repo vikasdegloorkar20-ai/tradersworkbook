@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% set active = '/submit' %}
+{% block title %}Submit work{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Submit work</h1>
+    <p class="sub">Record what was done and attach deliverables. Saturday and Sunday are holidays.</p>
+  </div>
+</div>
+
+{% if error %}
+<div class="notice error" role="alert">{{ error }}</div>
+{% endif %}
+
+<div class="card form-card">
+  <form class="stack" method="post" action="{{ url_for('portal.submit') }}" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="row">
+      <label>Work date
+        <input type="date" name="work_date" value="{{ values.work_date }}" max="{{ today_iso }}" required>
+      </label>
+      <label>Employee
+        {% if locked_employee %}
+        <input type="text" id="employee" name="employee" value="{{ locked_employee }}" readonly>
+        {% else %}
+        <select name="employee" id="employee" required>
+          <option value="">Choose a name</option>
+          {% for p in team %}
+          <option value="{{ p.name }}" {{ 'selected' if p.name == values.employee else '' }}>{{ p.name }}</option>
+          {% endfor %}
+        </select>
+        {% endif %}
+      </label>
+    </div>
+
+    <label>Task
+      <select name="task_id" id="task" data-selected="{{ values.task_id }}" data-tasks="{{ tasks_json }}" required></select>
+      <span class="check"><input type="checkbox" id="showall"><span>Show tasks owned by everyone</span></span>
+    </label>
+
+    <label>What was done
+      <textarea name="summary" required maxlength="4000" placeholder="Describe the work completed in a few clear sentences.">{{ values.summary }}</textarea>
+    </label>
+
+    <div class="row">
+      <label>Status after today's work
+        <select name="status" id="status">
+          {% for s in statuses %}
+          <option value="{{ s }}" {{ 'selected' if s == values.status else '' }}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Attach files
+        <input type="file" name="files" id="file-input" multiple>
+        <span class="hint">Up to {{ max_mb }} MB total. Documents, spreadsheets, images, or ZIP archives.</span>
+        <span class="hint" id="file-selection-summary" aria-live="polite"></span>
+        <ul class="file-preview-list" id="file-preview-list"></ul>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Blockers or help needed
+        <textarea name="blockers" maxlength="2000" class="compact" placeholder="Optional blockers or dependencies.">{{ values.blockers }}</textarea>
+      </label>
+      <label>Next step
+        <textarea name="next_step" maxlength="2000" class="compact" placeholder="Optional next action.">{{ values.next_step }}</textarea>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit">Save work</button>
+      <a class="btn ghost" href="{{ url_for('portal.home') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/submit.js', v=asset_version) }}" defer></script>
+{% endblock %}

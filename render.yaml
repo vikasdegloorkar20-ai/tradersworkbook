@@ -1,0 +1,43 @@
+# Render Blueprint specification for Trader's Workbook Team Portal.
+# Note: SQLite (portal.db) and uploaded files require a Persistent Disk, which can
+# only attach to a single Render Starter (or higher) Web Service. The optional AI
+# worker (worker/engine.py) is omitted here because Render Disks cannot be shared
+# across multiple services; the portal runs cleanly in manual mode without it.
+
+services:
+  - type: web
+    name: tw-portal-server
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120 --access-logfile - --error-logfile - wsgi:app
+    healthCheckPath: /health
+    disk:
+      name: tw-portal-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: TW_ENV
+        value: production
+      - key: TW_DEBUG
+        value: "0"
+      - key: TW_NO_BROWSER
+        value: "1"
+      - key: TW_TRUST_PROXY
+        value: "1"
+      - key: TW_SESSION_COOKIE_SECURE
+        value: "1"
+      - key: TW_DATA_DIR
+        value: /var/data/data
+      - key: TW_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: TW_SECRET_KEY
+        generateValue: true
+      - key: TW_ADMIN_USERNAME
+        value: ceo
+      - key: TW_ADMIN_DISPLAY_NAME
+        value: CEO
+      - key: TW_ADMIN_PASSWORD
+        sync: false

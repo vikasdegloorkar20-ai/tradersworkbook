@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% set active = '/tasks' %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Tasks</h1>
+    <p class="sub">{{ rows|length }} task{{ '' if rows|length == 1 else 's' }}. Status comes from the latest work uploaded for each task.</p>
+  </div>
+</div>
+
+<form class="filters" method="get" action="{{ url_for('portal.tasks') }}">
+  <label>Employee
+    <select name="employee" id="employee">
+      <option value="">Everyone</option>
+      {% for p in team %}
+      <option value="{{ p.name }}" {{ 'selected' if p.name == filters.employee else '' }}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Status
+    <select name="status" id="status">
+      <option value="">Any status</option>
+      {% for s in statuses %}
+      <option value="{{ s }}" {{ 'selected' if s == filters.status else '' }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit">Filter</button>
+    <a class="btn ghost" href="{{ url_for('portal.tasks') }}">Clear</a>
+  </div>
+</form>
+
+{% if rows %}
+<div class="table-card">
+  <div class="wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Task</th><th>Owner</th><th>Priority</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for t in rows %}
+        <tr>
+          <td class="nowrap"><a class="task-code" href="{{ url_for('portal.work_list', task=t.id) }}">{{ t.id }}</a></td>
+          <td>{{ t.name }}</td>
+          <td class="nowrap">{{ t.owner }}</td>
+          <td class="nowrap"><span class="pri pri-{{ t.priority|slug }}">{{ t.priority }}</span></td>
+          <td class="nowrap num">{{ t.deadline|short_date }}</td>
+          <td><span class="st st-{{ t.current_status|slug }}">{{ t.current_status }}</span></td>
+          <td class="nowrap"><a class="btn ghost sm" href="{{ url_for('portal.submit', employee=t.owner, task_id=t.id) }}">Upload</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-card">No tasks match these filters.</div>
+{% endif %}
+{% endblock %}

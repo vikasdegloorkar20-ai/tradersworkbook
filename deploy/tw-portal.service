@@ -1,0 +1,19 @@
+[Unit]
+Description=Trader's Workbook team portal (Gunicorn WSGI)
+After=network.target
+
+[Service]
+User=twportal
+Group=twportal
+WorkingDirectory=/opt/tw-portal
+EnvironmentFile=/etc/tw-portal/portal.env
+ExecStart=/opt/tw-portal/.venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 8 --timeout 120 wsgi:app
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+# Caddy reverse proxy configuration for Trader's Workbook Team Portal.
+# Authentication is handled directly by the portal application (per-user login + CSRF).
+team.yourdomain.com {
+	encode gzip
+	request_body {
+		max_size 120MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8000
+}

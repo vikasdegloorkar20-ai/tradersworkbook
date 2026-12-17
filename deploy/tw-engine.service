@@ -1,0 +1,21 @@
+[Unit]
+Description=Trader's Workbook team engine (drafts work for CEO review)
+After=tw-portal.service
+Requires=tw-portal.service
+
+[Service]
+User=twportal
+Group=twportal
+WorkingDirectory=/opt/tw-portal
+EnvironmentFile=/etc/tw-portal/portal.env
+EnvironmentFile=-/etc/tw-portal/engine.env
+ExecStart=/opt/tw-portal/.venv/bin/python -m worker.engine
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

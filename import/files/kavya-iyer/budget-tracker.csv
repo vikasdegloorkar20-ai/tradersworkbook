@@ -1,0 +1,8 @@
+Category,Type,Approved low (INR),Approved high (INR),Actual spend (INR),Date,Paid to,Notes
+Domain and hosting and email,Monthly,1000,2500,,,,Approved range. Add real figures only.
+Supabase,Monthly,0,0,,,,Free plan now. Upgrade when limits are hit.
+AI API for the AI Coach,Monthly,2000,8000,,,,Cost per user to be measured (TW-008).
+CA and compliance,Monthly,1500,4000,,,,
+Marketing (content and small ads),Monthly,5000,15000,,,,
+Lawyer (terms and privacy and partner contract review),One-time,10000,30000,,,,
+Freelance developer (Import trades),One-time,30000,100000,,,,

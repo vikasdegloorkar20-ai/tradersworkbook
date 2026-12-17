@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% set active = '/' %}
+{% block title %}Today{% endblock %}
+{% block content %}
+{% if notice %}
+<div class="notice" role="status">{{ notice }}</div>
+{% endif %}
+
+<div class="page-head">
+  <div>
+    <h1>{{ today_label }}</h1>
+    <p class="lede">
+      {% if holiday %}
+      Weekend market holiday. Submissions resume Monday.
+      {% else %}
+      <strong>{{ uploaded }}/{{ team|length }}</strong> desk members logged work today.
+      {% endif %}
+    </p>
+  </div>
+  <div class="actions">
+    {% if has_pack and current_user.role == 'admin' %}
+    <form method="post" action="{{ url_for('admin.run_import') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <button class="btn ghost" type="submit">Load new work pack</button>
+    </form>
+    {% endif %}
+    <a class="btn" href="{{ url_for('portal.submit') }}">+ Submit work</a>
+  </div>
+</div>
+
+{% set team_pct = ((uploaded * 100) // (team|length)) if team|length else 0 %}
+{% set task_pct = ((completed_tasks * 100) // total_tasks) if total_tasks else 0 %}
+
+<div class="kpi-grid" aria-label="Daily overview">
+  <div class="kpi-card kpi-bull">
+    <span class="kpi-label">Logged Today</span>
+    <span class="kpi-val bull">{{ uploaded }} / {{ team|length }}</span>
+    <progress class="meter" max="100" value="{{ team_pct }}" aria-hidden="true"></progress>
+    <span class="kpi-sub">{{ 'Weekend holiday' if holiday else (team_pct|string + '% desk participation') }}</span>
+  </div>
+  <div class="kpi-card kpi-teal">
+    <span class="kpi-label">Tasks Completed</span>
+    <span class="kpi-val teal">{{ completed_tasks }} / {{ total_tasks }}</span>
+    <progress class="meter meter-teal" max="100" value="{{ task_pct }}" aria-hidden="true"></progress>
+    <span class="kpi-sub">{{ task_pct }}% overall tracker progress</span>
+  </div>
+  <div class="kpi-card kpi-gold">
+    <span class="kpi-label">Pending CEO Approval</span>
+    <span class="kpi-val gold">{{ decisions|length }}</span>
+    <span class="kpi-sub">{{ week_total }} upload{{ '' if week_total == 1 else 's' }} logged this week</span>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">AI Team Engine</span>
+    <span class="kpi-val engine-text">{{ eng_text }}</span>
+    <span class="kpi-sub">{{ 'Paused by STOP flag' if eng_paused else ('Autonomous draft worker' if eng_known else 'Manual portal mode') }}</span>
+    {% if eng_known and current_user.role == 'admin' %}
+    <div class="kpi-foot">
+      <form method="post" action="{{ url_for('admin.engine_toggle') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <button class="btn ghost sm" type="submit">{{ 'Resume engine' if eng_paused else 'Pause engine' }}</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<h2>Desk Positions</h2>
+<div class="board">
+  {% for p in team %}
+    {% set n = per_person.get(p.name, 0) %}
+    {% set state = 'on' if n else '' %}
+    {% set label = (n|string + ' entry' if n == 1 else n|string + ' entries') if n else ('HOLIDAY' if holiday else 'IDLE') %}
+    {% set parts = p.name.split() %}
+    {% set initials = (parts[0][0] + (parts[-1][0] if parts|length > 1 else ''))|upper %}
+    <a class="person {{ 'is-active' if n else '' }}" href="{{ url_for('portal.submit', employee=p.name) }}">
+      <div class="person-head">
+        <span class="avatar" aria-hidden="true">{{ initials }}</span>
+        <span class="nm">{{ p.name }}</span>
+      </div>
+      <span class="rl">{{ p.position }}</span>
+      <span class="tl {{ state }}">
+        <span class="tl-state"><span class="dot {{ state }}" aria-hidden="true"></span>{{ label }}</span>
+        <span class="log-hint">+ Log</span>
+      </span>
+    </a>
+  {% endfor %}
+</div>
+
+<h2>Waiting for CEO Decision</h2>
+{% if decisions %}
+<div class="table-card">
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Who</th><th>Task</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for r in decisions %}
+        <tr>
+          <td class="nowrap num">{{ r.work_date|short_date }}</td>
+          <td class="nowrap">{{ r.employee }}</td>
+          <td>
+            <a class="task-code" href="{{ url_for('portal.detail', sub_id=r.id) }}">{{ r.task_id }}</a>
+            <span class="muted">{{ task_by_id.get(r.task_id, {}).get('name', '') }}</span>
+          </td>
+          <td><span class="st st-{{ r.status|slug }}">{{ r.status }}</span></td>
+          <td class="nowrap"><a class="btn ghost sm" href="{{ url_for('portal.detail', sub_id=r.id) }}">Review</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-card">Nothing is waiting for your decision.</div>
+{% endif %}
+
+<h2>Recent Desk Log</h2>
+{% if recent %}
+<div class="table-card">
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Who</th><th>Task</th><th>Status</th><th>Review</th></tr></thead>
+      <tbody>
+        {% for r in recent %}
+        <tr>
+          <td class="nowrap num">{{ r.work_date|short_date }}</td>
+          <td class="nowrap">{{ r.employee }}</td>
+          <td>
+            <a class="task-code" href="{{ url_for('portal.detail', sub_id=r.id) }}">{{ r.task_id }}</a>
+            <span class="muted">{{ task_by_id.get(r.task_id, {}).get('name', '') }}</span>
+          </td>
+          <td><span class="st st-{{ r.status|slug }}">{{ r.status }}</span></td>
+          <td><span class="rv rv-{{ r.review_status|slug }}">{{ r.review_status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-card">No work has been uploaded yet. Pick a team member above or use <a href="{{ url_for('portal.submit') }}">Submit work</a>.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% set active = '/work' %}
+{% block title %}All work{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>All work</h1>
+    <p class="sub">{{ items|length }} entr{{ 'y' if items|length == 1 else 'ies' }} shown, newest first.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('portal.submit') }}">+ Submit work</a>
+  </div>
+</div>
+
+<form class="filters" method="get" action="{{ url_for('portal.work_list') }}">
+  {% if not forced_employee %}
+  <label>Employee
+    <select name="employee" id="employee">
+      <option value="">Everyone</option>
+      {% for p in team %}
+      <option value="{{ p.name }}" {{ 'selected' if p.name == filters.employee else '' }}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <label>Status
+    <select name="status" id="status">
+      <option value="">Any status</option>
+      {% for s in statuses %}
+      <option value="{{ s }}" {{ 'selected' if s == filters.status else '' }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Review
+    <select name="review" id="review">
+      <option value="">Any review</option>
+      {% for rv in reviews %}
+      <option value="{{ rv }}" {{ 'selected' if rv == filters.review else '' }}>{{ rv }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Task ID
+    <input name="task" value="{{ filters.task }}" placeholder="TW-014">
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit">Filter</button>
+    <a class="btn ghost" href="{{ url_for('portal.work_list') }}">Clear</a>
+  </div>
+</form>
+
+{% if items %}
+<div class="table-card">
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Who</th><th>Task</th><th>Status</th><th>Files</th><th>Review</th></tr></thead>
+      <tbody>
+        {% for r in items %}
+        {% set n = counts.get(r.id, 0) %}
+        <tr>
+          <td class="nowrap num">{{ r.work_date|short_date }}</td>
+          <td class="nowrap">{{ r.employee }}</td>
+          <td>
+            <a class="task-code" href="{{ url_for('portal.detail', sub_id=r.id) }}">{{ r.task_id }}</a>
+            <span>{{ task_by_id.get(r.task_id, {}).get('name', '') }}</span>
+            <div class="cut small">{{ r.summary[:140] }}</div>
+          </td>
+          <td><span class="st st-{{ r.status|slug }}">{{ r.status }}</span></td>
+          <td class="nowrap num">{{ n }} file{{ '' if n == 1 else 's' }}</td>
+          <td><span class="rv rv-{{ r.review_status|slug }}">{{ r.review_status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-card">No work matches these filters. Clear the filters or <a href="{{ url_for('portal.submit') }}">submit work</a>.</div>
+{% endif %}
+{% endblock %}

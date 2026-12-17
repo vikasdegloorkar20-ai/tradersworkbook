@@ -1,0 +1,79 @@
+id,name,owner,priority,deadline,status,auto
+TW-001,AI operating system foundation pack,Aarav Mehta,High,2026-11-18,Completed,no
+TW-002,Founder answers to the section 5 questions,Aarav Mehta,Critical,2026-11-18,Completed,no
+TW-003,Add Reports feature specification,Vikram Nair,High,2026-12-04,Not Started,no
+TW-004,Dhan proposal review and fallback plan,Rohan Desai,High,2026-11-25,Blocked,no
+TW-005,Website page audit (all pages),Vikram Nair,High,2026-11-24,Waiting for Information,no
+TW-006,Positioning and target audience decision,Meera Kapoor,High,2026-11-25,Waiting for CEO Approval,no
+TW-007,Competitor review of 5 trading journals,Ananya Rao,Medium,2026-12-02,Not Started,no
+TW-008,Unit economics: AI Coach cost per user against Pro and Elite pricing,Kavya Iyer,High,2026-11-27,In Progress,no
+TW-009,"Privacy policy, terms and AI Coach wording brief for lawyer",Kavya Iyer,Critical,2026-12-04,Not Started,no
+TW-010,Budget plan v1,Kavya Iyer,Medium,2026-11-25,Completed,no
+TW-011,First 50 users plan,Meera Kapoor,High,2026-12-04,Not Started,yes
+TW-012,Onboarding flow and FAQ draft,Arjun Sharma,Medium,2026-12-09,Not Started,yes
+TW-013,"Expand the team: 2 backend developers, OD consultant, UI/UX designer",Aarav Mehta,Medium,2026-11-19,Completed,no
+TW-014,Confirm the 15-day sprint plan and the 30-day product priority (D-002) with the CEO,Aarav Mehta,Critical,2026-11-23,Completed,no
+TW-015,Update the Foundation Pack to v1.1,Aarav Mehta,Medium,2026-11-24,In Progress,no
+TW-016,"Weekly CEO report, week 1 (23 to 27 Nov)",Aarav Mehta,Medium,2026-11-27,Not Started,no
+TW-017,Mid-sprint review of blockers and dependencies,Aarav Mehta,High,2026-12-02,Not Started,no
+TW-018,"Weekly CEO report, week 2 (30 Nov to 4 Dec)",Aarav Mehta,Medium,2026-12-04,Not Started,no
+TW-019,15-day sprint review and sprint 2 plan proposal,Aarav Mehta,High,2026-12-11,Not Started,no
+TW-020,"Research broker trade-report formats for Import trades (Zerodha, Dhan, Upstox, Angel One, Groww and others)",Ananya Rao,High,2026-11-27,Not Started,no
+TW-021,Research TradingView chart options and licensing cost for entry and exit markers,Ananya Rao,High,2026-11-26,Completed,no
+TW-022,Research Indian rules that affect a journal app with AI-written coaching text,Ananya Rao,High,2026-12-01,Not Started,no
+TW-023,Research Indian F&O trader pain points and journaling habits from public sources,Ananya Rao,Medium,2026-12-04,Not Started,no
+TW-024,"Research pricing of trading journals used by Indian traders, compared with Pro and Elite",Ananya Rao,Medium,2026-12-08,Not Started,no
+TW-025,Turn the 14 audit findings into a prioritised backlog with fix owners,Vikram Nair,High,2026-11-23,Completed,no
+TW-026,"Technical overview: current stack, Supabase free-plan limits, data model and security checklist",Vikram Nair,High,2026-12-02,Not Started,no
+TW-027,"Sprint 1 release plan and QA gate (what ships, who tests, CEO approval step)",Vikram Nair,High,2026-12-04,Not Started,no
+TW-028,Specify the tag-after-import flow (emotions and strategies on imported trades),Vikram Nair,Medium,2026-12-08,Not Started,yes
+TW-029,"Define AI Coach scope and wording guardrails (inputs, what it may say, no market predictions)",Vikram Nair,High,2026-12-10,Not Started,yes
+TW-030,"Plan to remove the Community test posts safely, with exact steps for CEO approval",Siddharth Patil,High,2026-11-24,Not Started,no
+TW-031,"Test plan for the Trade Journal: add, edit, delete, filters and search",Siddharth Patil,High,2026-11-25,In Progress,no
+TW-032,"Test plan for calculations: P&L, R-multiple, drawdown and win rate, with hand-calculated examples",Siddharth Patil,High,2026-11-27,Completed,no
+TW-033,Run the test plans on the live app with a test account and log bugs with steps,Siddharth Patil,High,2026-12-02,Not Started,no
+TW-034,"Security checklist: one user cannot see another's journal, bias or risk rules",Siddharth Patil,Critical,2026-12-04,Not Started,no
+TW-035,Bug report v1: confirmed bugs ranked by severity,Siddharth Patil,High,2026-12-08,Not Started,no
+TW-036,"Fix proposal for Indian number formatting (₹1,00,000.00) across all pages",Neha Joshi,Medium,2026-11-25,Waiting for Information,no
+TW-037,Fix proposal for Risk Management rule validation and defaults,Neha Joshi,Medium,2026-11-27,Waiting for Information,no
+TW-038,"Database design for imported trades, import batches and tags in Supabase",Neha Joshi,High,2026-12-02,Not Started,no
+TW-039,Server-side design for the free plan 30-trade limit,Neha Joshi,High,2026-12-07,Not Started,no
+TW-040,"Technical design for Import trades: parsing, validation, duplicate detection and error report",Neha Joshi,High,2026-12-04,Not Started,no
+TW-041,"Parser prototype for one broker tradebook file (offline, on a sample file, not on the live site)",Neha Joshi,High,2026-12-10,Not Started,no
+TW-042,"Brand guide v1: logo use, colours, fonts and tone of voice",Meera Kapoor,Medium,2026-11-27,Not Started,no
+TW-043,"Rewrite landing page copy for all Indian stock traders (draft, nothing published)",Meera Kapoor,High,2026-12-01,Not Started,no
+TW-044,"Content calendar and 10 reel scripts (drafts, nothing posted)",Meera Kapoor,Medium,2026-12-08,Not Started,no
+TW-045,Invite and referral plan for beta users: what we offer and how invites work,Meera Kapoor,Medium,2026-12-10,Not Started,yes
+TW-046,"Partnership tracker sheet: partner, status, next step and follow-up date",Rohan Desai,Low,2026-11-23,Not Started,no
+TW-047,"Partnership principles one-pager: what we will and will not agree to (100% ownership, data, branding)",Rohan Desai,High,2026-11-25,Waiting for CEO Approval,no
+TW-048,"Shortlist of other brokers and fintech partners (research only, no contact)",Rohan Desai,Medium,2026-11-27,Not Started,no
+TW-049,"Revenue options beyond subscriptions: referral, integration fee, co-branding (models and risks)",Rohan Desai,Medium,2026-12-01,Not Started,no
+TW-050,Generic pilot proposal template for any broker (not specific to Dhan),Rohan Desai,Medium,2026-12-04,Not Started,yes
+TW-051,"Partner readiness checklist: what must be ready before any meeting (users, security, company registration, contract)",Rohan Desai,High,2026-12-08,Not Started,yes
+TW-052,"SOP: how the team works (daily log, weekly report, approval steps)",Kavya Iyer,Medium,2026-11-27,Completed,no
+TW-053,Budget tracker: approved ranges against actual spend (real figures from the CEO only),Kavya Iyer,Medium,2026-11-30,Not Started,no
+TW-054,Private limited company registration and company documents checklist (status from the CEO),Kavya Iyer,High,2026-12-01,Not Started,no
+TW-055,"Billing and refunds operations checklist for Pro and Elite (invoices, refunds, GST basics to confirm with a CA)",Kavya Iyer,Medium,2026-12-03,Not Started,yes
+TW-056,User feedback form and interview guide for the first 20 users,Arjun Sharma,Medium,2026-11-30,Completed,no
+TW-057,"Help articles for Trade Journal, Risk Management and Trading Bias",Arjun Sharma,Medium,2026-12-04,Not Started,no
+TW-058,"Support process: where users write, response times and an issue log template",Arjun Sharma,Medium,2026-12-02,Not Started,no
+TW-059,"Beta tester plan: recruit 10 to 20 traders (who, how, what we ask of them)",Arjun Sharma,High,2026-12-08,Not Started,yes
+TW-060,"Welcome and first-week emails (3 drafts, nothing sent)",Arjun Sharma,Low,2026-12-10,Not Started,no
+TW-061,"Psychology framework: emotions, behaviours and discipline rules traders should track (draft)",Tara Menon,High,2026-11-27,Waiting for CEO Approval,no
+TW-062,Review the current Psychology page against the framework: gaps and recommendations,Tara Menon,Medium,2026-11-30,Not Started,no
+TW-063,Pre-session check-in and post-session review questions (draft),Tara Menon,High,2026-12-03,Not Started,no
+TW-064,"Product brief for the psychology tracking system: v1 scope, screens and data",Tara Menon,High,2026-12-07,Not Started,no
+TW-065,"Discipline score: how it is calculated from rules followed (draft, educational, no advice)",Tara Menon,Medium,2026-12-08,Not Started,no
+TW-066,Ten short mindset lessons for Community and AI Coach notes (educational wording only),Tara Menon,Low,2026-12-11,Not Started,no
+TW-067,"UX review of Hall of Fame, Hall of Shame, Membership, Settings and the Add Trade form",Dev Malhotra,High,2026-11-27,Not Started,no
+TW-068,Design the Risk Management wording fix (drawdown labels) and amount display,Dev Malhotra,Medium,2026-11-30,In Progress,no
+TW-069,"Design proposal for grouping the left menu: Journal, Insights, Account",Dev Malhotra,Medium,2026-12-01,Completed,no
+TW-070,Design the Dashboard empty state and a sample-data mode,Dev Malhotra,Medium,2026-12-04,Not Started,no
+TW-071,"Design the Import trades screens: upload, preview, errors and tag after import",Dev Malhotra,High,2026-12-08,Not Started,no
+TW-072,Design the psychology check-in and review screens,Dev Malhotra,High,2026-12-11,Not Started,no
+TW-073,"Build the local team upload portal (work log, CEO review, document previews, CSV export)",Neha Joshi,Medium,2026-11-23,Completed,no
+TW-074,Build the team engine v1: background worker that drafts auto tasks and revises on CEO feedback,Neha Joshi,High,2026-11-26,Waiting for CEO Approval,no
+TW-075,Set up the team operations database (Supabase project tw-team-ops),Neha Joshi,High,2026-12-01,Completed,no
+TW-076,"Accessibility review (WCAG 2.2) of the 11 reviewed pages, from screenshots",Dev Malhotra,High,2026-12-11,In Progress,no
+TW-077,"Accessibility checklist applied to new designs (Import trades, psychology check-in, empty states)",Dev Malhotra,Medium,2026-12-11,Not Started,no
+TW-078,"Run the live accessibility audit (Lighthouse, keyboard and zoom checks) on every app page, using Dev's review as the plan",Siddharth Patil,High,2026-12-09,Not Started,no

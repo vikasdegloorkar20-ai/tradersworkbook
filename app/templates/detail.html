@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% set active = '/work' %}
+{% block title %}{{ row.task_id }}{% endblock %}
+{% block content %}
+{% if saved %}
+<div class="notice" role="status">Saved. Your work is in the log.</div>
+{% endif %}
+
+<p class="muted small mb-14"><a href="{{ url_for('portal.work_list') }}">&larr; Back to All work</a></p>
+
+<div class="page-head">
+  <div>
+    <h1>{{ row.task_id }}: {{ task.name }}</h1>
+    <p class="sub">{{ row.employee }}{% if person.position %} &middot; {{ person.position }}{% endif %}</p>
+  </div>
+  <div class="detail-meta">
+    <span class="st st-{{ row.status|slug }}">{{ row.status }}</span>
+    <span class="rv rv-{{ row.review_status|slug }}">{{ row.review_status }}</span>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div>
+    <div class="card mb-20">
+      <dl class="facts">
+        <dt>Work date</dt><dd>{{ row.work_date|long_date }}</dd>
+        <dt>What was done</dt><dd class="prose">{% if row.summary %}{{ row.summary }}{% else %}<span class="muted">None</span>{% endif %}</dd>
+        <dt>Blockers</dt><dd class="prose">{% if row.blockers %}{{ row.blockers }}{% else %}<span class="muted">None</span>{% endif %}</dd>
+        <dt>Next step</dt><dd class="prose">{% if row.next_step %}{{ row.next_step }}{% else %}<span class="muted">None</span>{% endif %}</dd>
+        <dt>Saved at</dt><dd class="muted num">{{ row.created_at }}</dd>
+      </dl>
+    </div>
+
+    <h2>Files</h2>
+    {% if files %}
+    <ul class="files">
+      {% for f in files %}
+      <li>
+        <a href="{{ url_for('files.download_file', file_id=f.id) }}">{{ f.original_name }}</a>
+        <span class="muted num">{{ f.size|human_size }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty-card">No files attached.</div>
+    {% endif %}
+
+    {% for p in previews %}
+    <details class="preview" open>
+      <summary>{{ p.name }}</summary>
+      {% if p.is_markdown %}
+      <div class="doc">{{ p.html|safe }}</div>
+      {% else %}
+      <pre class="raw">{{ p.raw }}</pre>
+      {% endif %}
+    </details>
+    {% endfor %}
+  </div>
+
+  <div>
+    <h2>CEO review</h2>
+    <div class="card">
+      {% if current_user.role == 'admin' %}
+      <form class="stack" method="post" action="{{ url_for('portal.save_review', sub_id=row.id) }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label>Decision
+          <select name="review_status" id="review_status">
+            {% for rv in reviews %}
+            <option value="{{ rv }}" {{ 'selected' if rv == row.review_status else '' }}>{{ rv }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Note to the team
+          <textarea name="review_note" maxlength="2000" class="compact-md" placeholder="Optional guidance or requested revisions.">{{ row.review_note }}</textarea>
+        </label>
+        <div class="actions">
+          <button class="btn" type="submit">Save review</button>
+        </div>
+      </form>
+      {% else %}
+      <dl class="facts">
+        <dt>Decision</dt><dd><span class="rv rv-{{ row.review_status|slug }}">{{ row.review_status }}</span></dd>
+        <dt>CEO note</dt><dd class="prose">{% if row.review_note %}{{ row.review_note }}{% else %}<span class="muted">None</span>{% endif %}</dd>
+      </dl>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

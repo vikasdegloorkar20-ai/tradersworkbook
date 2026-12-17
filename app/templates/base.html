@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portal{% endblock %} | Trader's Workbook Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=asset_version) }}">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+{% if current_user %}
+<header class="topbar">
+  <div class="topbar-main">
+    <a class="brand" href="{{ url_for('portal.home') }}">
+      <div class="mark" aria-hidden="true">TW</div>
+      <div><b>Trader's Workbook</b><span>Team Desk Terminal</span></div>
+    </a>
+
+    <div class="user-strip">
+      <div class="user-pill">
+        <span class="user-name">{{ current_user.display_name }}</span>
+        <span class="role-tag">{{ 'ADMIN' if current_user.role == 'admin' else 'MEMBER' }}</span>
+      </div>
+      <a class="small muted" href="{{ url_for('auth.change_password') }}">Password</a>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="link-btn small">Sign out</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="{{ url_for('portal.home') }}" class="{{ 'on' if active == '/' else '' }}" {% if active == '/' %}aria-current="page"{% endif %}>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Today</span>
+      </a>
+      <a href="{{ url_for('portal.submit') }}" class="{{ 'on' if active == '/submit' else '' }}" {% if active == '/submit' %}aria-current="page"{% endif %}>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Submit work</span>
+      </a>
+      <a href="{{ url_for('portal.work_list') }}" class="{{ 'on' if active == '/work' else '' }}" {% if active == '/work' %}aria-current="page"{% endif %}>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+        <span>All work</span>
+      </a>
+      <a href="{{ url_for('portal.tasks') }}" class="{{ 'on' if active == '/tasks' else '' }}" {% if active == '/tasks' %}aria-current="page"{% endif %}>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Tasks</span>
+      </a>
+      {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('admin.export_csv') }}" download>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export CSV</span>
+      </a>
+      <a href="{{ url_for('admin.manage_users') }}" class="{{ 'on' if active == '/admin/users' else '' }}" {% if active == '/admin/users' %}aria-current="page"{% endif %}>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Accounts</span>
+      </a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<div class="session-strip">
+  <div class="session-strip-inner">
+    <div class="session-items">
+      <span class="session-badge {{ 'holiday' if session_holiday else 'open' }}">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        {{ 'MARKET HOLIDAY' if session_holiday else 'DESK SESSION OPEN' }}
+      </span>
+      <span>DATE {{ session_date_iso }}</span>
+      <span>INR WORKBOOK OPS</span>
+    </div>
+    <span class="scope-tag">{{ scope_label }}</span>
+  </div>
+</div>
+
+<main id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
+{% else %}
+<main id="main-content" tabindex="-1" class="auth-wrap">
+  <div class="auth-card">{% block auth_content %}{% endblock %}</div>
+</main>
+{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>
