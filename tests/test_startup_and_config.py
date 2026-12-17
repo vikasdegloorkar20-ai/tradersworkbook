@@ -125,3 +125,22 @@ def test_fresh_persistent_disk_seeds_csvs_and_work_pack(tmp_path):
     health = c.get("/health")
     assert health.status_code == 200
     assert health.get_json() == {"status": "ok"}
+
+
+def test_lazy_app_module_attribute_for_gunicorn_app_fallback(monkeypatch, tmp_path):
+    import app as app_pkg
+
+    app_pkg.__dict__.pop("app", None)
+    monkeypatch.setenv("TW_ENV", "testing")
+    monkeypatch.setenv("TW_TESTING", "1")
+    monkeypatch.setenv("TW_SECRET_KEY", "z" * 64)
+    monkeypatch.setenv("TW_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("TW_UPLOAD_DIR", str(tmp_path / "uploads"))
+    monkeypatch.setenv("TW_ADMIN_USERNAME", "ceo")
+    monkeypatch.setenv("TW_ADMIN_PASSWORD", "StrongTestPass!2026")
+
+    try:
+        wsgi_app = getattr(app_pkg, "app")
+        assert wsgi_app.test_client().get("/health").status_code == 200
+    finally:
+        app_pkg.__dict__.pop("app", None)

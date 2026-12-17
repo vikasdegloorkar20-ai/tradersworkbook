@@ -180,3 +180,12 @@ def create_app(
         )
 
     return app
+
+
+def __getattr__(name: str) -> Any:
+    """Lazy WSGI fallback so `gunicorn app:app` works alongside `wsgi:app`."""
+    if name == "app":
+        instance = create_app()
+        globals()["app"] = instance
+        return instance
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
